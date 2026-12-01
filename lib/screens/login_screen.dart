@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/providers/auth_provider.dart';
+import 'package:news_app/screens/categories_screen.dart';
 import 'package:news_app/screens/home_screen.dart';
 import 'package:news_app/screens/signup_screen.dart';
 import 'package:news_app/widgets/custom_field.dart';
@@ -91,7 +92,9 @@ class LoginScreens extends StatelessWidget {
                       if (success) {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => HomeScreen()),
+                          MaterialPageRoute(
+                            builder: (context) => CategoriesScreen(),
+                          ),
                         );
                       }
                     }

@@ -9,7 +9,13 @@ class DetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xfff6f8fb),
-      appBar: AppBar(title: const Text("Story")),
+      appBar: AppBar(
+        title: const Text(
+          "Story",
+          style: TextStyle(fontWeight: .bold, fontSize: 35),
+        ),
+        backgroundColor: const Color.fromARGB(255, 223, 126, 145),
+      ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
