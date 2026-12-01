@@ -5,8 +5,13 @@ import 'package:news_app/widgets/news_item.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatelessWidget {
+<<<<<<< HEAD
   const HomeScreen({super.key, required this.Cateory});
   final String Cateory;
+=======
+  final String category;
+  const HomeScreen({required this.category, super.key});
+>>>>>>> becaa541597b51ec9f721fe6a3f30c10ac52ef4b
 
   @override
   Widget build(BuildContext context) {
@@ -31,28 +36,17 @@ class HomeScreen extends StatelessWidget {
         builder: (context, value, child) {
           final data = value.dataModel?.articles;
           if (data == null) {
+<<<<<<< HEAD
             value.getNews(category: Cateory);
+=======
+            value.getNews(category: category);
+>>>>>>> becaa541597b51ec9f721fe6a3f30c10ac52ef4b
             return const Center(child: CircularProgressIndicator());
           } else {
-            return ListView(
+            return ListView.builder(
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 28),
-              children: [
-                const Text(
-                  "Top stories",
-                  style: TextStyle(
-                    fontSize: 27,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xff172b3d),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  "The latest headlines, all in one place.",
-                  style: TextStyle(color: Colors.blueGrey.shade600),
-                ),
-                const SizedBox(height: 18),
-                ...data.map((article) => NewsItem(article: article)),
-              ],
+              itemCount: data.length,
+              itemBuilder: (context, index) => NewsItem(article: data[index]),
             );
           }
         },
